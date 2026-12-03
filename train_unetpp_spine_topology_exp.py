@@ -10,6 +10,7 @@ Dataset:
     142 validation
     Fixed seed = 42
     Resolution = 512x512
+    
 
 Model:
     UNet++ + Spine

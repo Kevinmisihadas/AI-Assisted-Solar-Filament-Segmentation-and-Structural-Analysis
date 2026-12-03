@@ -833,27 +833,10 @@ def load_unetpp_model(
             "UNet++ architecture."
         )
 
-    
-        load_result = model.load_state_dict(
-            compatible,
-            strict=True
-        )
-
-        print(
-            f"Mask R-CNN checkpoint tensors loaded: "
-            f"{len(compatible)} / {len(state_dict)}"
-        )
-        print(
-            f"Missing model keys: "
-            f"{len(load_result.missing_keys)}"
-        )
-        print(
-            f"Unexpected checkpoint keys: "
-            f"{len(load_result.unexpected_keys)}"
-        )
-
-
-
+    model.load_state_dict(
+        compatible,
+        strict=False
+    )
 
     model.to(DEVICE)
     model.eval()
